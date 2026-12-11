@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Sistem Absensi Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261211-4') }}">
+</head>
+<body class="halaman-masuk">
+
+<div class="masuk-kartu">
+    <h2>Absensi<span>Siswa</span></h2>
+
+    <!-- MASUK -->
+    <div id="panelMasuk">
+        <p class="subtext">Pilih jenis akun, lalu masuk dengan username Anda.</p>
+
+        <div class="button-row tab-row">
+            <button type="button" class="btn primary" data-peran="siswa">Siswa</button>
+            <button type="button" class="btn secondary" data-peran="guru">Guru</button>
+        </div>
+
+        <form id="formMasuk">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" autocomplete="username" autocapitalize="none" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+            </div>
+
+            <button class="btn primary btn-penuh" type="submit">Masuk</button>
+        </form>
+
+        <p id="infoMasuk" class="pesan-sukses" hidden></p>
+        <p id="pesanMasuk" class="pesan-galat" hidden></p>
+
+        <p class="ganti-panel">
+            Belum punya akun?
+            <button type="button" class="link-btn" id="keBuatAkun">Buat akun</button>
+        </p>
+    </div>
+
+    <!-- BUAT AKUN -->
+    <div id="panelDaftar" hidden>
+        <p class="subtext">Buat akun baru. Daftar sebagai siapa?</p>
+
+        <div class="button-row tab-row">
+            <button type="button" class="btn primary" data-daftar-peran="siswa">Siswa</button>
+            <button type="button" class="btn secondary" data-daftar-peran="guru">Guru</button>
+        </div>
+
+        <form id="formDaftar">
+            <div id="bagianSiswa">
+                <div class="form-group">
+                    <label for="daftarNis">NIS</label>
+                    <input id="daftarNis" inputmode="numeric">
+                    <p class="subtext petunjuk">
+                        Pakai NIS yang sudah didaftarkan guru. Nama Anda terisi
+                        otomatis dari data sekolah.
+                    </p>
+                </div>
+            </div>
+
+            <div id="bagianGuru" hidden>
+                <div class="form-group">
+                    <label for="daftarNama">Nama lengkap</label>
+                    <input id="daftarNama" autocomplete="name">
+                </div>
+                <div class="form-group" id="bagianKode">
+                    <label for="daftarKode">Kode pendaftaran guru</label>
+                    <input id="daftarKode" autocomplete="off">
+                    <p class="subtext petunjuk">
+                        Minta kodenya ke guru yang sudah punya akun (ada di menu Akun).
+                    </p>
+                </div>
+                <p id="catatanGuruPertama" class="pesan-sukses" hidden>
+                    Belum ada akun guru. Akun guru pertama tidak perlu kode.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="daftarUsername">Username</label>
+                <input id="daftarUsername" autocomplete="username" autocapitalize="none" required>
+                <p class="subtext petunjuk">
+                    3-30 karakter: huruf kecil, angka, titik, garis bawah, atau strip.
+                    Contoh: budi.santoso
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="daftarPassword">Password (minimal 6 karakter)</label>
+                <input id="daftarPassword" type="password" autocomplete="new-password" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+                <label for="daftarPassword2">Ulangi password</label>
+                <input id="daftarPassword2" type="password" autocomplete="new-password" minlength="6" required>
+            </div>
+
+            <button class="btn primary btn-penuh" type="submit">Buat Akun</button>
+        </form>
+
+        <p id="pesanDaftar" class="pesan-galat" hidden></p>
+
+        <p class="ganti-panel">
+            Sudah punya akun?
+            <button type="button" class="link-btn" id="keMasuk">Masuk</button>
+        </p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='login.js', v='20261211-4') }}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absen Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261211-4') }}">
+</head>
+<body class="halaman-siswa">
+
+<header class="siswa-header">
+    <div>
+        <h1>Absen Siswa</h1>
+        <p id="infoPengguna">Satu siswa, satu foto. Absen hanya untuk diri sendiri.</p>
+    </div>
+    <button type="button" id="keluar" class="btn secondary">Keluar</button>
+</header>
+
+<main class="siswa-main">
+    <div class="card">
+        <h3>Absensi Wajah</h3>
+        <p class="subtext">
+            Buka kamera, ambil foto, lalu tekan Kenali Wajah. Setelah berhasil,
+            halaman siap dipakai siswa berikutnya.
+        </p>
+
+        <div class="camera-box attendance-camera">
+            <video id="videoAbsensi" autoplay playsinline hidden></video>
+            <img id="fotoAbsensiPreview" alt="Foto untuk absensi" hidden>
+            <p id="teksAbsensi">Kamera absensi belum aktif.</p>
+        </div>
+
+        <div class="button-row">
+            <button id="mulaiAbsensi" class="btn primary" type="button">
+                Buka Kamera
+            </button>
+            <button id="ambilFotoAbsensi" class="btn secondary" type="button" disabled>
+                Ambil Foto
+            </button>
+            <button id="ulangFotoAbsensi" class="btn secondary" type="button" disabled>
+                Foto Ulang
+            </button>
+            <button id="prosesAbsensi" class="btn secondary" type="button" disabled>
+                Kenali Wajah &amp; Catat Absensi
+            </button>
+            <button id="matikanKamera" class="btn danger" type="button">
+                Matikan Kamera
+            </button>
+        </div>
+
+        <div class="result-box">
+            <h4>Hasil Pengenalan Wajah</h4>
+            <div id="kotakHasil" class="hasil-besar">
+                <p id="hasilPengenalan">Belum ada absensi yang dicatat.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<canvas id="canvas" hidden></canvas>
+<script src="{{ url_for('static', filename='siswa.js', v='20261211-4') }}"></script>
+</body>
+</html>

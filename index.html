@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Absensi<span>Siswa</span></h2>
+    <p class="menu-label">MENU UTAMA</p>
+
+    <button class="menu active" data-page="dashboard">Dashboard</button>
+    <button class="menu" data-page="siswa">Data Siswa</button>
+    <button class="menu" data-page="absensi">Absensi Manual</button>
+    <button class="menu" data-page="rekap">Rekap Absensi</button>
+    <button class="menu" data-page="akun">Akun</button>
+
+    <button type="button" id="keluar" class="btn secondary keluar-btn">Keluar</button>
+    <div class="sidebar-bottom">Sistem Absensi Berbasis Web</div>
+</div>
+
+<main class="main">
+    <header class="header">
+        <div>
+            <h1 id="judulHalaman">Dashboard</h1>
+            <p>Sistem Absensi Siswa</p>
+        </div>
+        <div class="admin" id="infoPengguna">Guru</div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+        <div class="welcome">
+            <h2>Selamat Datang</h2>
+            <p>Kelola data siswa dan pantau kehadiran dengan mudah.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Siswa</p>
+                <h2 id="jumlahSiswa">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Siswa Hadir Hari Ini</p>
+                <h2 id="jumlahHadir">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Belum Absen</p>
+                <h2 id="jumlahBelum">0</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Informasi Sistem</h3>
+            <p>
+                Website ini dirancang untuk membantu pengelolaan data siswa,
+                absensi wajah, dan rekap kehadiran siswa.
+            </p>
+            <p class="info">
+                Pengenalan LBPH menggunakan foto sampel saat pendaftaran.
+                Pastikan pencahayaan dan posisi wajah cukup jelas.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Siswa Belum Absen Hari Ini</h3>
+            <p class="subtext">
+                Siswa yang hadir absen lewat wajah. Siswa yang tidak masuk
+                ditandai di sini sebagai Sakit, Izin, atau Alpha.
+            </p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Tandai</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBelumAbsen"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Absensi Terbaru</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelDashboard"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA SISWA -->
+    <section id="siswa" class="page">
+        <button type="button" id="btnTambahSiswa">
+            Tambah Siswa
+        </button>
+
+        <div class="card">
+            <h3>Formulir Data Siswa</h3>
+            <p class="subtext">Masukkan identitas siswa yang akan didaftarkan.</p>
+
+            <form id="formSiswa">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nis">Nomor Induk Siswa (NIS)</label>
+                        <input type="text" id="nis" required placeholder="NIS">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" required placeholder="Nama Siswa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kelas">Kelas</label>
+                        <input type="text" id="kelas" required placeholder="Kelas">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sampel Foto Wajah (opsional, 3 sampai 5 foto)</label>
+                    <p class="subtext">
+                        Ambil dari posisi sedikit berbeda. Wajah harus jelas dan menghadap kamera.
+                    </p>
+                    <div class="camera-box">
+                        <video id="video" autoplay playsinline hidden></video>
+                        <p id="cameraText">Kamera belum diaktifkan.</p>
+                    </div>
+                    <p id="jumlahFoto" class="subtext">0 dari 5 sampel diambil.</p>
+
+                    <div class="button-row">
+                        <button type="button" id="bukaKamera" class="btn secondary">
+                            Buka Kamera
+                        </button>
+                        <button type="button" id="ambilFoto" class="btn secondary">
+                            Ambil Sampel
+                        </button>
+                        <button type="button" id="ulangFoto" class="btn secondary">
+                            Hapus Semua Sampel
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary">Simpan Siswa</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Daftar Siswa</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelSiswa"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABSENSI WAJAH -->
+    <section id="absensi" class="page">
+        <div class="card">
+            <h3>Siswa Tidak Hadir (Manual)</h3>
+            <p class="subtext">
+                Siswa yang hadir absen sendiri lewat akunnya (kenali wajah).
+                Untuk siswa yang tidak masuk, isi manual di sini tanpa absen wajah.
+                Catatan ini masuk ke Rekap Absensi tab Tidak Hadir.
+            </p>
+
+            <div class="form-group">
+                <label for="siswaAbsensi">Siswa</label>
+                <select id="siswaAbsensi" required>
+                    <option value="">Pilih siswa...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="statusManual">Keterangan</label>
+                <select id="statusManual">
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Alpha">Alpha</option>
+                </select>
+            </div>
+
+            <div class="button-row">
+                <button id="catatManual" class="btn primary" type="button">
+                    Catat Tidak Hadir
+                </button>
+            </div>
+
+            <p id="hasilManual" class="subtext">Belum ada catatan manual.</p>
+        </div>
+
+        <div class="card">
+            <h3>Akurasi Model LBPH</h3>
+            <p class="subtext">
+                Uji otomatis (Leave-One-Out) memakai sampel wajah yang sudah
+                didaftarkan. Perlu minimal 2 siswa dengan 2 sampel masing-masing.
+            </p>
+            <div class="button-row">
+                <button id="ujiAkurasi" class="btn secondary" type="button">
+                    Uji Akurasi Model
+                </button>
+            </div>
+            <p id="hasilAkurasi" style="white-space: pre-line;">
+                Belum diuji.
+            </p>
+        </div>
+    </section>
+
+    <!-- AKUN -->
+    <section id="akun" class="page">
+        <div class="card">
+            <h3>Kode Pendaftaran Guru</h3>
+            <p class="subtext">
+                Guru baru wajib memasukkan kode ini saat membuat akun. Bagikan hanya
+                kepada guru. Buat kode baru jika kode lama sudah tersebar.
+            </p>
+            <p><code id="kodeGuru" class="kode-guru">...</code></p>
+            <div class="button-row">
+                <button id="buatKodeBaru" class="btn secondary" type="button">
+                    Buat Kode Baru
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Daftar Akun</h3>
+            <p class="subtext">
+                Akun siswa dibuat sendiri oleh siswa (memakai NIS). Guru dapat
+                mereset password siswa yang lupa, atau menghapus akun.
+            </p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Username</th>
+                            <th>Jenis</th>
+                            <th>NIS</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelAkun"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Ganti Password Saya</h3>
+            <form id="formAkun">
+                <div class="form-group">
+                    <label for="passwordLama">Password saat ini</label>
+                    <input type="password" id="passwordLama"
+                           autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="passwordBaru">Password baru (minimal 6 karakter)</label>
+                    <input type="password" id="passwordBaru"
+                           autocomplete="new-password" minlength="6" required>
+                </div>
+                <button class="btn primary" type="submit">Simpan Password</button>
+            </form>
+            <p id="hasilAkun" class="subtext"></p>
+        </div>
+    </section>
+
+    <!-- REKAP ABSENSI -->
+    <section id="rekap" class="page">
+        <div class="card">
+            <h3>Rekap Kehadiran Siswa</h3>
+
+            <div class="aksi-row tab-row">
+                <button type="button" class="btn primary small" data-tab="hadir">
+                    Hadir (Absen Wajah)
+                </button>
+                <button type="button" class="btn secondary small" data-tab="tidak">
+                    Tidak Hadir (Manual)
+                </button>
+                <button type="button" class="btn secondary small" data-tab="semua">
+                    Semua
+                </button>
+            </div>
+
+            <div class="filter-row">
+                <div class="form-group">
+                    <label for="filterTanggal">Tanggal</label>
+                    <input type="date" id="filterTanggal">
+                </div>
+
+                <div class="form-group">
+                    <label for="cariSiswa">Cari Siswa</label>
+                    <input id="cariSiswa" placeholder="Cari NIS atau nama">
+                </div>
+            </div>
+
+            <button class="btn secondary" id="unduhCSV" type="button">
+                Unduh Rekap CSV
+            </button>
+
+            <div class="table-wrap table-space">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIS</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Tanggal</th>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                            <th>Metode</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRekap"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>© 2026 Sistem Absensi Siswa | Flask + SQLite</footer>
+</main>
+
+<canvas id="canvas" hidden></canvas>
+<script src="{{ url_for('static', filename='javascript.js', v='20261211-4') }}"></script>
+</body>
+</html>
