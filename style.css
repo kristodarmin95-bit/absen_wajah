@@ -1,0 +1,584 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #26344b;
+    font-size: 14px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 235px;
+    padding: 25px 16px;
+    background: #ffffff;
+    border-right: 1px solid #e5eaf2;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    color: #2458a6;
+    margin-bottom: 35px;
+}
+
+.sidebar h2 span {
+    color: #26344b;
+}
+
+.menu-label {
+    color: #8a96a9;
+    font-size: 11px;
+    margin: 15px 10px;
+    text-transform: uppercase;
+}
+
+.menu {
+    width: 100%;
+    display: block;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    text-align: left;
+    font-size: 14px;
+    color: #53627a;
+    cursor: pointer;
+}
+
+.menu:hover,
+.menu.active {
+    background: #eaf2ff;
+    color: #2458a6;
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 22px;
+    left: 20px;
+    right: 20px;
+    color: #8a96a9;
+    font-size: 11px;
+}
+
+.main {
+    margin-left: 235px;
+    padding: 28px;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.header p,
+.subtext {
+    color: #8390a4;
+    line-height: 1.6;
+}
+
+.admin {
+    background: #ffffff;
+    padding: 12px 16px;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    background: #2458a6;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.welcome p {
+    color: #e0ebff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e7ebf2;
+    margin-bottom: 20px;
+}
+
+.stat-card p {
+    color: #77849a;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #2458a6;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.card > p {
+    line-height: 1.7;
+}
+
+.info {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 7px;
+    background: #eef5ff;
+    color: #2458a6;
+}
+
+.form-grid,
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e0ec;
+    border-radius: 7px;
+    background: white;
+    color: #26344b;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #d5e5ff;
+    border-color: #2458a6;
+}
+
+.camera-box {
+    min-height: 220px;
+    border: 1px dashed #b7c5da;
+    background: #f7f9fd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 14px;
+    padding: 12px;
+    text-align: center;
+    color: #77849a;
+}
+
+.camera-box video,
+.camera-box img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.attendance-camera {
+    background: #edf2fa;
+    min-height: 280px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0 20px;
+}
+
+.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    color: white;
+    background: #2458a6;
+}
+
+.primary:hover {
+    background: #194784;
+}
+
+.secondary {
+    color: #2458a6;
+    background: #eaf2ff;
+}
+
+.secondary:hover {
+    background: #dce9ff;
+}
+
+.danger {
+    color: #b42318;
+    background: #ffeded;
+}
+
+.result-box {
+    background: #f7f9fd;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 20px;
+}
+
+.result-box h4 {
+    margin-bottom: 10px;
+}
+
+.result-box p {
+    color: #77849a;
+    line-height: 1.6;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    background: #f7f9fd;
+    color: #68768c;
+}
+
+.empty {
+    text-align: center;
+    color: #8a96a9;
+    padding: 25px;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.table-space {
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #8a96a9;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .menu {
+        width: auto;
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .admin {
+        display: none;
+    }
+
+    .form-grid,
+    .filter-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+.status.status-sakit {
+    background: #fef9c3;
+    color: #a16207;
+}
+
+.status.status-izin {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status.status-alpha {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn.small {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.aksi-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tab-row {
+    margin: 12px 0 16px;
+}
+
+/* ===== Tombol keluar (halaman guru) ===== */
+.keluar-btn {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 56px;
+}
+
+/* ===== Halaman login ===== */
+.halaman-masuk {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.masuk-kartu {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid #e7ebf2;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.masuk-kartu h2 {
+    font-size: 24px;
+    color: #2458a6;
+    margin-bottom: 6px;
+}
+
+.masuk-kartu h2 span {
+    color: #26344b;
+}
+
+.masuk-kartu .tab-row .btn {
+    flex: 1;
+}
+
+.btn-penuh {
+    width: 100%;
+    padding: 13px;
+}
+
+.pesan-galat {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+/* ===== Halaman siswa (absen wajah) ===== */
+.halaman-siswa {
+    min-height: 100vh;
+}
+
+.siswa-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.siswa-header h1 {
+    font-size: 22px;
+    color: #2458a6;
+    margin-bottom: 4px;
+}
+
+.siswa-header p {
+    color: #77849a;
+    font-size: 13px;
+}
+
+.siswa-main {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 0 20px;
+}
+
+.hasil-besar {
+    margin-top: 6px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #f1f5fb;
+    color: #26344b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.hasil-besar.sukses {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.hasil-besar.gagal {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ===== Buat akun / login ===== */
+.link-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #2458a6;
+    font-weight: bold;
+    font-size: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.ganti-panel {
+    margin-top: 18px;
+    text-align: center;
+    color: #53627a;
+}
+
+.pesan-sukses {
+    margin: 14px 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+}
+
+.petunjuk {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.kode-guru {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: #eaf2ff;
+    color: #2458a6;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
